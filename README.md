@@ -65,7 +65,7 @@ make push      # ビルド (dist/main.js, dist/index.html, dist/appsscript.json)
 `https://script.google.com/macros/s/<DEPLOYMENT_ID>/exec` を控えてください。
 （`appsscript.json` の設定により「実行ユーザー: 自分」「アクセス: 自分のみ」でデプロイされます。）
 
-> **ほかの人にも使ってもらう（公開する）とき**は、先に Web UI の「管理画面」で使う人の Gmail アドレスとリポジトリごとの権限（読み取り / 読み書き）を登録してから、アクセスを「Google アカウントを持つ全員」などに変更します。登録されていない人には何も見えず、push もできません。手順と仕組みは [docs/ACCESS_CONTROL.md](docs/ACCESS_CONTROL.md) を参照してください。
+> **ほかの人にも使ってもらう（公開する）とき**は、先に Web UI の「管理画面」で使う人の Gmail アドレスとリポジトリごとの権限（読み取り / fork / 読み書き）を登録してから、アクセスを「Google アカウントを持つ全員」などに変更します。登録されていない人には何も見えず、push もできません。手順と仕組みは [docs/ACCESS_CONTROL.md](docs/ACCESS_CONTROL.md)、作業者への案内は [docs/COLLABORATORS.md](docs/COLLABORATORS.md) を参照してください。
 
 > **コードを更新したとき**: `make push` の後、「デプロイを管理」から既存デプロイを **新しいバージョン** に更新しないと `/exec` には反映されません。
 
@@ -186,5 +186,6 @@ GAS のメモリやタイムアウトのエラーが出る場合は、チャン�
 ## ドキュメント
 
 - [docs/ACCESS_CONTROL.md](docs/ACCESS_CONTROL.md) — 公開デプロイ・Gmail による権限管理・管理画面・トークン
+- [docs/COLLABORATORS.md](docs/COLLABORATORS.md) — ほかの作業者に clone・push してもらう手順（管理者側・作業者側）
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 内部構造・ビルドパイプライン・最適化・セキュリティ・WIT/WASI 対応表
 - [docs/GAS_GIT_SERVER_JA.md](docs/GAS_GIT_SERVER_JA.md) / [docs/GAS_GIT_SERVER_EN.md](docs/GAS_GIT_SERVER_EN.md) — プロトコル・ストレージの詳細

@@ -248,7 +248,7 @@ pub fn set_grant(
 ) -> List(#(String, String)) {
   let rest = list.filter(repos, fn(entry) { entry.0 != repo })
   case grant {
-    "read" | "write" -> list.append(rest, [#(repo, grant)])
+    "read" | "fork" | "write" -> list.append(rest, [#(repo, grant)])
     _ -> rest
   }
 }

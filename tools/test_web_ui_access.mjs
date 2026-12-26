@@ -185,6 +185,22 @@ H.ctx.git_admin_save_user(null, JSON.stringify({ email: "frank@gmail.com", repos
 dispatch(new page.OpenAdmin());
 await settle();
 check("admin: fork grant shown", html().includes("alpha:fork") && html().includes("停止") && html().includes("トークン・セッションを失効"));
+// Granting fork from the user form: the per-repository select and the "not yet created" row.
+dispatch(A(new access.EditUser("frank@gmail.com")));
+dispatch(A(new access.SetGrant("beta", "fork")));
+dispatch(A(new access.GrantRepoInput("gamma")));
+dispatch(A(new access.GrantLevelInput("fork")));
+dispatch(A(new access.AddGrant()));
+dispatch(A(new access.SaveUser()));
+await settle();
+let frankRepos = H.J(H.ctx.git_admin_get_config(null)).users.find((u) => u.email === "frank@gmail.com").repos;
+check("admin: fork granted from the user form", frankRepos.alpha === "fork" && frankRepos.beta === "fork" && frankRepos.gamma === "fork", JSON.stringify(frankRepos));
+dispatch(A(new access.EditUser("frank@gmail.com")));
+dispatch(A(new access.SetGrant("gamma", "none")));
+dispatch(A(new access.SaveUser()));
+await settle();
+frankRepos = H.J(H.ctx.git_admin_get_config(null)).users.find((u) => u.email === "frank@gmail.com").repos;
+check("admin: fork grant removed with なし", frankRepos.gamma === undefined && frankRepos.beta === "fork", JSON.stringify(frankRepos));
 dispatch(A(new access.SuspendUser("frank@gmail.com", true)));
 await settle();
 check("admin: suspend is one click", H.J(H.ctx.git_admin_get_config(null)).users.find((u) => u.email === "frank@gmail.com").disabled === true && html().includes("再開"));
